@@ -1,11 +1,32 @@
-Notes & Considerations:
-- *Logging middleware*: All logging in the app uses src/middleware/loggingMiddleware.js. You must not use console.log anywhere.
-- *Shortcode uniqueness*: The client ensures uniqueness within stored entries by checking existingMap and generated codes. Collisions are handled by increasing code length.
-- *Default validity*: If user does not specify validity, 30 minutes is used.
-- *Redirection*: Client-side route /:code is used to resolve and redirect to the original URL.
-- *Analytics*: Clicks are recorded with timestamp, referrer, userAgent, and timeZone as coarse geo. You can replace timezone with a geolocation API if authorized and available.
+# Affordmed URL Shortener (Client-only)
 
-Limitations:
-- This is a client-only implementation — links are only persisted in the browser's localStorage and will not be globally available across machines.
-- "Coarse-grained geographical location" is implemented using time zone as a best-effort proxy (no external API). Replace with a server/API call if required.
+A React (Vite) app that satisfies the Campus Hiring Evaluation — Frontend requirements.
+
+## Features
+
+- React + Material UI only (no other CSS libraries)
+- Client-side routing: `/` (create), `/stats`, `/s/:code` (redirect)
+- Mandatory logging middleware (see `src/lib/logger.js`) used across create/redirect/click flows; logs persist to `localStorage`
+- Up to 5 URLs per batch, with client-side validation
+- Default validity 30 minutes when not provided
+- Optional custom shortcode (3–15 alphanumeric) with uniqueness checks
+- Redirection page records click details (timestamp, referrer source, coarse “geo” via timezone) then forwards to the long URL
+- Statistics page lists all links and expands to show per-click details
+- Error handling via Material UI alerts
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+# opens on http://localhost:3000
+```
+
+> The Vite dev server is configured to run on port **3000** as required.
+
+## Notes / Assumptions
+
+- This is a *client-only* implementation using `localStorage` for persistence. In a real system, replace `src/lib/storage.js` with API calls and keep the logger.
+- Coarse geolocation is approximated by the browser time zone (`Intl.DateTimeFormat().resolvedOptions().timeZone`) to avoid external APIs.
+- The preview server also binds to port 3000 (`npm run preview`).
 
