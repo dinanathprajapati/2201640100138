@@ -1,7 +1,3 @@
-1. Create a React app (CRA) project and replace the src and public contents with the files above.
-2. npm install to install dependencies (@mui/material, @mui/icons-material, react-router-dom, etc.).
-3. npm start — ensure the dev server runs on http://localhost:3000.
-
 Notes & Considerations:
 - *Logging middleware*: All logging in the app uses src/middleware/loggingMiddleware.js. You must not use console.log anywhere.
 - *Shortcode uniqueness*: The client ensures uniqueness within stored entries by checking existingMap and generated codes. Collisions are handled by increasing code length.
